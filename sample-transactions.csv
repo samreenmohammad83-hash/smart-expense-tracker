@@ -1,0 +1,16 @@
+date,description,amount,currency,type,category
+2026-11-10,Zomato dinner,420,INR,EXPENSE,Food
+2026-11-11,Uber ride,185,INR,EXPENSE,Transport
+2026-11-12,Monthly salary,52000,INR,INCOME,Salary
+2026-11-13,Amazon headphones,2499,INR,EXPENSE,Shopping
+2026-11-14,Electricity bill,1350,INR,EXPENSE,Utilities
+2026-11-15,Apartment rent,14000,INR,EXPENSE,Housing
+2026-11-16,Swiggy lunch,310,INR,EXPENSE,Food
+2026-11-17,Freelance website work,6500,INR,INCOME,Freelance
+2026-11-18,Ola cab,220,INR,EXPENSE,Transport
+2026-11-19,Netflix subscription,649,INR,EXPENSE,Entertainment
+2026-11-20,Cafe coffee,260,INR,EXPENSE,Food
+2026-11-21,Flipkart backpack,1199,INR,EXPENSE,Shopping
+2026-11-22,Internet bill,899,INR,EXPENSE,Utilities
+2026-11-23,Restaurant dinner,780,INR,EXPENSE,Food
+2026-11-24,Payroll bonus,5000,INR,INCOME,Salary

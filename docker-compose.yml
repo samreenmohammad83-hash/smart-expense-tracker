@@ -1,0 +1,46 @@
+﻿services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: expense
+      POSTGRES_PASSWORD: expensepass
+      POSTGRES_DB: expenses
+    volumes:
+      - expense_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U expense -d expenses"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://expense:expensepass@db:5432/expenses?schema=public
+      JWT_SECRET: local-docker-secret-change-before-deployment
+      PORT: 3001
+      CORS_ORIGIN: http://localhost:45174
+    ports:
+      - "45173:3001"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        VITE_API: http://localhost:45173
+    environment:
+      VITE_API: http://localhost:45173
+    ports:
+      - "45174:5173"
+    depends_on:
+      - api
+
+volumes:
+  expense_data:
